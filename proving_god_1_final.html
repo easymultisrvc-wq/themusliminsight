@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="hz:slide-selector" content=".slide">
+<title>Proving God - The Kalam Cosmological Argument</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,700;1,800&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Plus Jakarta Sans', sans-serif; background: #d8d8d8; }
+
+  .slide {
+    width: 1080px;
+    height: 1350px;
+    background: #F0F0F0;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 72px 88px 88px;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+
+  /* ── CHROME ── */
+  .handle {
+    position: absolute;
+    top: 44px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 23px;
+    font-weight: 600;
+    color: #1A2744;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+
+  .swipe {
+    position: absolute;
+    bottom: 44px;
+    right: 88px;
+    font-size: 22px;
+    font-weight: 600;
+    color: #1A2744;
+    opacity: 0.55;
+  }
+
+  .pill {
+    display: inline-block;
+    background: #1A2744;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    padding: 12px 28px;
+    border-radius: 50px;
+    align-self: center;
+    margin-top: 18px;
+    margin-bottom: 52px;
+  }
+
+  /* ── ACCENT ── */
+  .accent { color: #1A2744; font-weight: 800; }
+  .accent-red { color: #B22222; font-weight: 700; }
+  .accent-green { color: #2F6B2F; font-weight: 700; }
+
+  /* ════════════════════════
+     SLIDE 1 — HOOK
+  ════════════════════════ */
+  .s1-visual {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 32px;
+  }
+
+  .s1-hook {
+    font-size: 86px;
+    font-weight: 800;
+    color: #1A1A1A;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    text-align: left;
+    margin-bottom: 32px;
+  }
+
+  .s1-question {
+    font-size: 52px;
+    font-weight: 700;
+    font-style: italic;
+    color: #1A2744;
+    line-height: 1.2;
+    text-align: left;
+    padding-left: 4px;
+  }
+
+  /* ════════════════════════
+     SLIDE 2 — ARGUMENT
+  ════════════════════════ */
+  .s2-title {
+    font-size: 58px;
+    font-weight: 800;
+    color: #1A1A1A;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    margin-bottom: 48px;
+  }
+
+  .s2-title em { font-style: italic; color: #1A2744; }
+
+  .premise-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 26px;
+    margin-bottom: 24px;
+    background: rgba(26,39,68,0.05);
+    border-radius: 20px;
+    padding: 24px 28px;
+  }
+
+  .premise-badge {
+    width: 48px;
+    height: 48px;
+    background: #1A2744;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .premise-text {
+    font-size: 30px;
+    font-weight: 500;
+    color: #1A1A1A;
+    line-height: 1.5;
+    padding-top: 6px;
+  }
+
+  .therefore-box {
+    background: #1A2744;
+    border-radius: 20px;
+    padding: 28px 36px;
+    margin-top: 8px;
+  }
+
+  .therefore-box p {
+    font-size: 28px;
+    font-weight: 600;
+    color: #fff;
+    line-height: 1.6;
+  }
+
+  .therefore-box strong { font-weight: 900; color: #90C4FF; }
+
+  /* ════════════════════════
+     SLIDE 3 — OBJECTION
+  ════════════════════════ */
+  .s3-title {
+    font-size: 54px;
+    font-weight: 800;
+    color: #1A1A1A;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    margin-bottom: 44px;
+  }
+
+  .s3-title em { font-style: italic; color: #B22222; }
+
+  .obj-card {
+    background: rgba(178,34,34,0.07);
+    border-radius: 20px;
+    padding: 32px 36px;
+    margin-bottom: 20px;
+    border-left: 6px solid #B22222;
+  }
+
+  .card-tag {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .obj-card .card-tag { color: #B22222; }
+
+  .obj-quote {
+    font-size: 32px;
+    font-weight: 700;
+    font-style: italic;
+    color: #1A1A1A;
+    line-height: 1.4;
+  }
+
+  .res-card {
+    background: rgba(26,39,68,0.07);
+    border-radius: 20px;
+    padding: 32px 36px;
+    border-left: 6px solid #1A2744;
+  }
+
+  .res-card .card-tag { color: #1A2744; }
+
+  .res-body {
+    font-size: 29px;
+    font-weight: 500;
+    color: #1A1A1A;
+    line-height: 1.6;
+  }
+
+  /* ════════════════════════
+     SLIDE 4 — WHY IT MATTERS
+  ════════════════════════ */
+  .s4-title {
+    font-size: 62px;
+    font-weight: 800;
+    color: #1A1A1A;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    margin-bottom: 44px;
+  }
+
+  .s4-title em { font-style: italic; color: #1A2744; }
+
+  .scale-row {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+
+  .scale-card {
+    flex: 1;
+    border-radius: 20px;
+    padding: 28px 26px;
+  }
+
+  .scale-card.left {
+    background: rgba(178,34,34,0.08);
+    border: 2px solid rgba(178,34,34,0.2);
+  }
+
+  .scale-card.right {
+    background: rgba(26,39,68,0.08);
+    border: 2px solid rgba(26,39,68,0.2);
+  }
+
+  .scale-label {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .scale-card.left .scale-label { color: #B22222; }
+  .scale-card.right .scale-label { color: #1A2744; }
+
+  .scale-text {
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: #1A1A1A;
+  }
+
+  .s4-body {
+    font-size: 30px;
+    font-weight: 500;
+    color: #1A1A1A;
+    line-height: 1.65;
+    margin-bottom: 36px;
+  }
+
+  .callout-box {
+    background: #1A2744;
+    border-radius: 20px;
+    padding: 28px 36px;
+  }
+
+  .callout-box p {
+    font-size: 28px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  /* ════════════════════════
+     SLIDE 5 — CTA
+  ════════════════════════ */
+  .s5-inner {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  .s5-closing {
+    font-size: 72px;
+    font-weight: 800;
+    color: #1A1A1A;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 36px;
+  }
+
+  .s5-closing em { font-style: italic; color: #1A2744; }
+
+  .s5-sub {
+    font-size: 28px;
+    font-weight: 500;
+    color: #555;
+    line-height: 1.65;
+    max-width: 840px;
+    margin-bottom: 52px;
+  }
+
+  .divider {
+    width: 64px;
+    height: 4px;
+    background: #1A2744;
+    border-radius: 2px;
+    margin: 0 auto 44px;
+  }
+
+  .cta-text {
+    font-size: 27px;
+    font-weight: 600;
+    color: #1A2744;
+    line-height: 1.65;
+  }
+
+  .cta-text strong { font-weight: 900; }
+</style>
+</head>
+<body>
+
+<!-- ═══ SLIDE 1: HOOK ═══ -->
+<div class="slide" data-document-role="page" data-canvas-width="1080" data-canvas-height="1350" data-label="Hook">
+  <span class="handle">@themusliminsight</span>
+  <div class="pill">PROVING GOD SERIES</div>
+
+  <!-- Expanding universe SVG — fills the space beautifully -->
+  <div class="s1-visual">
+    <svg width="800" height="480" viewBox="0 0 800 480" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Background rings expanding outward -->
+      <circle cx="400" cy="240" r="220" stroke="#1A2744" stroke-width="1" stroke-dasharray="5 12" opacity="0.1"/>
+      <circle cx="400" cy="240" r="180" stroke="#1A2744" stroke-width="1.5" stroke-dasharray="5 10" opacity="0.15"/>
+      <circle cx="400" cy="240" r="140" stroke="#1A2744" stroke-width="2" stroke-dasharray="4 8" opacity="0.22"/>
+      <circle cx="400" cy="240" r="100" stroke="#1A2744" stroke-width="2" opacity="0.32"/>
+      <circle cx="400" cy="240" r="62" stroke="#1A2744" stroke-width="2.5" opacity="0.48"/>
+      <circle cx="400" cy="240" r="28" stroke="#1A2744" stroke-width="3" opacity="0.65"/>
+      <!-- Rays -->
+      <line x1="400" y1="240" x2="400" y2="20" stroke="#1A2744" stroke-width="1" opacity="0.12" stroke-dasharray="4 10"/>
+      <line x1="400" y1="240" x2="400" y2="460" stroke="#1A2744" stroke-width="1" opacity="0.12" stroke-dasharray="4 10"/>
+      <line x1="400" y1="240" x2="20"  y2="240" stroke="#1A2744" stroke-width="1" opacity="0.12" stroke-dasharray="4 10"/>
+      <line x1="400" y1="240" x2="780" y2="240" stroke="#1A2744" stroke-width="1" opacity="0.12" stroke-dasharray="4 10"/>
+      <line x1="400" y1="240" x2="144" y2="84"  stroke="#1A2744" stroke-width="1" opacity="0.08" stroke-dasharray="4 10"/>
+      <line x1="400" y1="240" x2="656" y2="84"  stroke="#1A2744" stroke-width="1" opacity="0.08" stroke-dasharray="4 10"/>
+      <line x1="400" y1="240" x2="144" y2="396" stroke="#1A2744" stroke-width="1" opacity="0.08" stroke-dasharray="4 10"/>
+      <line x1="400" y1="240" x2="656" y2="396" stroke="#1A2744" stroke-width="1" opacity="0.08" stroke-dasharray="4 10"/>
+      <!-- Origin point -->
+      <circle cx="400" cy="240" r="10" fill="#1A2744" opacity="0.9"/>
+      <!-- T=0 label -->
+      <text x="400" y="290" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="20" font-weight="700" fill="#1A2744" opacity="0.4" letter-spacing="3">T = 0 · THE BEGINNING</text>
+    </svg>
+  </div>
+
+  <div class="s1-hook">everything that exists<br>had a beginning.</div>
+  <div class="s1-question">so what began the universe?</div>
+
+  <span class="swipe">swipe to learn →</span>
+</div>
+
+
+<!-- ═══ SLIDE 2: THE ARGUMENT ═══ -->
+<div class="slide" data-document-role="page" data-canvas-width="1080" data-canvas-height="1350" data-label="The Argument">
+  <span class="handle">@themusliminsight</span>
+  <div class="pill">PROVING GOD SERIES</div>
+
+  <div style="text-align:center; font-size:24px; font-weight:700; color:#1A2744; letter-spacing:0.06em; text-transform:uppercase; margin-bottom:32px; opacity:0.7;">The Kalam Cosmological Argument</div>
+  <div class="s2-title">3 premises.<br><em>1 conclusion.</em></div>
+
+  <div class="premise-row">
+    <div class="premise-badge">1</div>
+    <div class="premise-text">Everything that <span class="accent">begins to exist</span> has a cause.</div>
+  </div>
+
+  <div style="text-align:center; margin: 4px 0; opacity:0.3;">
+    <svg width="28" height="32" viewBox="0 0 28 32"><path d="M14 0v24M6 16l8 12 8-12" stroke="#1A2744" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+
+  <div class="premise-row">
+    <div class="premise-badge">2</div>
+    <div class="premise-text">The universe <span class="accent">began to exist</span> — the Big Bang confirms a definite start point.</div>
+  </div>
+
+  <div style="text-align:center; margin: 4px 0; opacity:0.3;">
+    <svg width="28" height="32" viewBox="0 0 28 32"><path d="M14 0v24M6 16l8 12 8-12" stroke="#1A2744" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+
+  <div class="therefore-box">
+    <p>Therefore the universe has a cause — <strong>eternal, uncaused,</strong> and powerful enough to bring all of space, time, and matter into existence. Muslims call this <strong>Allah ﷻ</strong></p>
+  </div>
+
+  <span class="swipe">swipe to learn →</span>
+</div>
+
+
+<!-- ═══ SLIDE 3: OBJECTION ═══ -->
+<div class="slide" data-document-role="page" data-canvas-width="1080" data-canvas-height="1350" data-label="The Objection">
+  <span class="handle">@themusliminsight</span>
+  <div class="pill">COMMON OBJECTION</div>
+
+  <div class="s3-title">the most common<br><em>pushback.</em></div>
+
+  <div class="obj-card">
+    <div class="card-tag">❝ They say</div>
+    <div class="obj-quote">"But who created God? If everything needs a cause, so does He."</div>
+  </div>
+
+  <div style="text-align:center; margin: 16px 0; opacity:0.35;">
+    <svg width="28" height="32" viewBox="0 0 28 32"><path d="M14 0v24M6 16l8 12 8-12" stroke="#1A2744" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+
+  <div class="res-card">
+    <div class="card-tag">↳ The response</div>
+    <div class="res-body">
+      The Kalam Cosmological Argument doesn't say <span class="accent">everything</span> needs a cause.<br>
+      It says everything that <span class="accent">begins to exist</span> needs a cause.<br><br>
+      God is <span class="accent">eternal by definition</span> — He never began.<br><br>
+      Asking "who created God" is like asking <span class="accent">what's north of the North Pole.</span> It misapplies the question.
+    </div>
+  </div>
+
+  <span class="swipe">swipe to learn →</span>
+</div>
+
+
+<!-- ═══ SLIDE 4: WHY IT MATTERS ═══ -->
+<div class="slide" data-document-role="page" data-canvas-width="1080" data-canvas-height="1350" data-label="Why It Matters">
+  <span class="handle">@themusliminsight</span>
+  <div class="pill">WHY IT MATTERS</div>
+
+  <div class="s4-title">atheism actually<br>requires <em>more</em> faith.</div>
+
+  <div class="scale-row">
+    <div class="scale-card left">
+      <div class="scale-label">❌ Without God</div>
+      <div class="scale-text">The universe — all space, time, and matter — appeared from <span class="accent-red">absolute nothing</span>, with no cause.</div>
+    </div>
+    <div class="scale-card right">
+      <div class="scale-label">✓ With God</div>
+      <div class="scale-text">An <span class="accent">eternal, uncaused Being</span> brought everything into existence.</div>
+    </div>
+  </div>
+
+  <div class="s4-body">
+    The first option isn't science — it's a belief that <span class="accent">nothing produced everything</span> for no reason. That takes <span class="accent">more</span> faith than theism.
+  </div>
+
+  <div class="callout-box">
+    <p>The Kalam Cosmological Argument doesn't ask you to take a leap of faith. It asks you to <strong>follow the logic.</strong></p>
+  </div>
+
+  <span class="swipe">swipe to learn →</span>
+</div>
+
+
+<!-- ═══ SLIDE 5: CTA ═══ -->
+<div class="slide" data-document-role="page" data-canvas-width="1080" data-canvas-height="1350" data-label="CTA">
+  <span class="handle">@themusliminsight</span>
+  <div class="pill">PROVING GOD SERIES</div>
+
+  <div class="s5-inner">
+    <!-- Minimal origin SVG -->
+    <svg width="140" height="140" viewBox="0 0 140 140" style="margin-bottom: 44px;">
+      <circle cx="70" cy="70" r="65" stroke="#1A2744" stroke-width="1.5" stroke-dasharray="5 9" opacity="0.18"/>
+      <circle cx="70" cy="70" r="46" stroke="#1A2744" stroke-width="2" opacity="0.28"/>
+      <circle cx="70" cy="70" r="28" stroke="#1A2744" stroke-width="2.5" opacity="0.45"/>
+      <circle cx="70" cy="70" r="12" fill="#1A2744" opacity="0.85"/>
+    </svg>
+
+    <div class="s5-closing">the universe<br>didn't write itself<br><em>into existence.</em></div>
+
+    <div class="s5-sub">This is part of our Proving God series — rational arguments for the existence of Allah, one post at a time.</div>
+
+    <div class="divider"></div>
+
+    <div class="cta-text">
+      Follow <strong>@themusliminsight</strong> for the full series.<br>
+      Save this — you'll need it in a conversation.
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
